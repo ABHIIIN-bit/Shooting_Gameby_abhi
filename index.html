@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Nebula Strike - Mobile Shooter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-top">
+                <div class="score-display">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="wave-display">
+                    <span class="label">WAVE</span>
+                    <span id="wave">1</span>
+                </div>
+                <div class="combo-display">
+                    <span class="label">COMBO</span>
+                    <span id="combo">x1</span>
+                </div>
+            </div>
+            
+            <div class="hud-bottom">
+                <div class="health-bar-container">
+                    <div class="health-bar-label">SHIELD</div>
+                    <div class="health-bar">
+                        <div id="healthBar" class="health-bar-fill"></div>
+                    </div>
+                </div>
+                <div class="power-up-indicators">
+                    <div id="rapidFireIndicator" class="power-up-indicator" style="display: none;">
+                        <span>⚡ RAPID FIRE</span>
+                    </div>
+                    <div id="shieldIndicator" class="power-up-indicator" style="display: none;">
+                        <span>🛡️ SHIELD</span>
+                    </div>
+                    <div id="laserIndicator" class="power-up-indicator" style="display: none;">
+                        <span>💥 LASER</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Virtual Joystick -->
+        <div id="joystick-container">
+            <div id="joystick-base"></div>
+            <div id="joystick-handle"></div>
+        </div>
+
+        <!-- Fire Button -->
+        <div id="fire-button">
+            <div class="fire-button-inner"></div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="game-title">NEBULA STRIKE</h1>
+                <p class="game-subtitle">Mobile Space Shooter</p>
+                <button id="start-button" class="game-button">START GAME</button>
+                <div class="controls-hint">
+                    <p>Use joystick to move • Tap to shoot</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen" style="display: none;">
+            <div class="screen-content">
+                <h2>PAUSED</h2>
+                <button id="resume-button" class="game-button">RESUME</button>
+                <button id="restart-button" class="game-button">RESTART</button>
+                <button id="mute-button" class="game-button">SOUND: ON</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen" style="display: none;">
+            <div class="screen-content">
+                <h2>GAME OVER</h2>
+                <div class="final-stats">
+                    <p>Final Score: <span id="final-score">0</span></p>
+                    <p>Waves Survived: <span id="final-wave">0</span></p>
+                    <p>Max Combo: <span id="final-combo">x1</span></p>
+                </div>
+                <button id="restart-button-2" class="game-button">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- Boss Warning -->
+        <div id="boss-warning" class="boss-warning" style="display: none;">
+            <h2>⚠️ BOSS INCOMING ⚠️</h2>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/boss.js"></script>
+    <script src="js/powerup.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
